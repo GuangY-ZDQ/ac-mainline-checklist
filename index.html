@@ -168,6 +168,23 @@
   .miss-box b{color:var(--gold-soft);font-weight:500}
   .miss-box .none{color:var(--ok)}
 
+  .sync{
+    margin-top:14px;padding:14px 16px;border:1px solid rgba(198,163,94,.28);
+    border-radius:10px;background:rgba(198,163,94,.05);
+  }
+  .sync-hint{font-size:11.5px;line-height:1.8;color:rgba(200,193,178,.8);margin-bottom:10px}
+  .sync textarea{
+    width:100%;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11px;line-height:1.5;color:var(--text);
+    background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);
+    border-radius:8px;padding:9px 10px;outline:none;word-break:break-all;
+  }
+  .sync textarea:focus{border-color:rgba(198,163,94,.55)}
+  .sync-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .sync-btns button{font-size:12px;padding:7px 12px}
+  .sync-msg{font-size:11.5px;color:var(--ok);margin-top:8px;min-height:16px}
+  .sync-msg.err{color:var(--warn)}
+
   footer{
     margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);
     font-size:11.5px;color:rgba(139,133,121,.7);line-height:1.9;
@@ -206,7 +223,20 @@
     <div class="plat-tally" id="tally"></div>
     <div class="actions">
       <button id="btnSteam">全部标 Steam</button>
+      <button id="btnSync">同步到别的设备</button>
       <button id="btnClear">清空勾选</button>
+    </div>
+
+    <div class="sync" id="syncPanel" hidden>
+      <div class="sync-hint">① 想在这台设备上继续：点「复制同步码」，粘到另一台设备的页面里，再点「应用这段码」。<br>② 想一条链接搞定：点「复制同步链接」，在另一台设备打开即可，什么都不用粘。</div>
+      <textarea id="syncText" rows="3" spellcheck="false" placeholder="同步码会出现在这里"></textarea>
+      <div class="sync-btns">
+        <button id="btnCopyCode">复制同步码</button>
+        <button id="btnApply">应用这段码</button>
+        <button id="btnCopyLink">复制同步链接</button>
+        <button id="btnSyncClose">收起</button>
+      </div>
+      <div class="sync-msg" id="syncMsg"></div>
     </div>
   </div>
 
@@ -223,6 +253,7 @@
     <div class="quote">NOTHING IS TRUE, EVERYTHING IS PERMITTED</div>
     平台按各作实际发售版本标注：《大革命》《枭雄》《起源》《奥德赛》《英灵殿》《幻景》《黑旗 记忆重置》无 NS 版；《刺客信条 1》无现世代主机与 NS 原生版。<br>
     勾选状态保存在当前浏览器；明细来自逐部核对（以商店页“已拥有”为准，标价不代表没有，可能被季票覆盖）。<br>
+    换设备不用重新勾：点「同步到别的设备」，复制同步码或同步链接，在另一台设备上应用即可（不同步到账号，也不留文件）。<br>
     凡标注“存档标志位 / OPTIONS 替换”的，均非官方渠道：内容可用，但不写入账号授权，重装或换机会失效。
   </footer>
 </div>
@@ -293,16 +324,41 @@ const UPCOMING = [
 
 const KEY = "ac_mainline_plats_v2";
 const OLD_KEY = "ac_mainline_owned_v1";
-let state = {};
-try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ state = {}; }
 
-if(Object.keys(state).length === 0){
+/* 出厂默认勾选（留空 = 全部未勾）。想换默认：把同步码粘进来 */
+const DEFAULT_STATE = {};
+
+/* 状态编解码：同步码 = base64url(JSON) */
+const b64enc = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64dec = s => decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
+const encodeState = () => b64enc(JSON.stringify(state));
+const decodeState = code => {
+  const o = JSON.parse(b64dec(code.trim()));
+  if(!o || typeof o !== "object" || Array.isArray(o)) throw new Error("格式不对");
+  const clean = {};
+  Object.keys(o).forEach(k=>{ if(/^m\d+$/.test(k) && Array.isArray(o[k]) && o[k].length) clean[k] = o[k]; });
+  return clean;
+};
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "null") || null; } catch(e){ state = null; }
+
+/* 1) URL 里带同步码 > 2) 本机存储 > 3) 出厂默认 */
+const hashCode = (location.hash.match(/s=([A-Za-z0-9\-_]+)/) || [])[1];
+if(hashCode){
+  try { state = decodeState(hashCode); } catch(e){ state = state || null; }
+}
+if(!state){
+  state = {};
   try {
     const old = JSON.parse(localStorage.getItem(OLD_KEY) || "{}") || {};
     Object.keys(old).forEach(k=>{ if(old[k]) state[k] = ["steam"]; });
-    if(Object.keys(state).length) localStorage.setItem(KEY, JSON.stringify(state));
   } catch(e){}
 }
+if(Object.keys(state).length === 0 && Object.keys(DEFAULT_STATE).length){
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
 
 const $ = s => document.querySelector(s);
 
@@ -394,6 +450,49 @@ $("#btnSteam").addEventListener("click", ()=>{
   });
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
   render();
+});
+
+/* ===== 跨设备同步（同步码 / 同步链接，无文件、无账号） ===== */
+const syncPanel = $("#syncPanel"), syncText = $("#syncText"), syncMsg = $("#syncMsg");
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
+const say = (t, err) => { syncMsg.textContent = t; syncMsg.className = "sync-msg" + (err ? " err" : ""); };
+function copyText(t){
+  try {
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t); return true; }
+  } catch(e){}
+  return false;
+}
+
+$("#btnSync").addEventListener("click", ()=>{
+  syncPanel.hidden = false;
+  if(!syncText.value) syncText.value = encodeState();
+  say("");
+  syncPanel.scrollIntoView({behavior:"smooth", block:"center"});
+});
+$("#btnSyncClose").addEventListener("click", ()=>{ syncPanel.hidden = true; });
+
+$("#btnCopyCode").addEventListener("click", ()=>{
+  const code = encodeState();
+  syncText.value = code; syncText.focus(); syncText.select();
+  const ok = copyText(code);
+  say(ok ? "同步码已复制，粘到另一台设备再点「应用这段码」" : "已全选，长按手动复制这段码", !ok);
+});
+
+$("#btnCopyLink").addEventListener("click", ()=>{
+  const url = location.origin + location.pathname + "#s=" + encodeState();
+  syncText.value = url; syncText.focus(); syncText.select();
+  const ok = copyText(url);
+  say(ok ? "同步链接已复制，在哪台设备打开都带勾选" : "已全选，长按手动复制这条链接", !ok);
+});
+
+$("#btnApply").addEventListener("click", ()=>{
+  try {
+    state = decodeState(syncText.value);
+    save(); render();
+    say("已应用，本机现在是这套勾选");
+  } catch(e){
+    say("这段码读不出来，检查是否复制完整", true);
+  }
 });
 
 render();
