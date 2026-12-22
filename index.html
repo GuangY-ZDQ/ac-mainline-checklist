@@ -308,11 +308,11 @@ const MAIN = [
    note:"Ubisoft · 赠送版 · PC 自带《弗利之战》《虚荣之火》两章 · <span class='ok'>已补齐</span>：阿泰尔服装、家族墓穴、3 个圣殿巢穴、6 把血统武器（存档标志位）",
    unlock:{
      title:"存档替换解锁 · 阿泰尔服装 / 家族墓穴 / 6 把血统武器",
-     path:"savegames\\<账号ID>\\4\\ → 2.save（体积最小的那个，存设置与解锁标志）、1.save（进度档，最大）",
+     path:"savegames\\<账号ID>\\4\\ → 目录里<b>体积最小的那个文件</b>（存设置与解锁标志）、体积最大的那个（进度档）。文件名各版本不一，<b>按大小认，别按名字认</b>",
      steps:[
        "完全退出游戏和 Ubisoft Connect，把整个 <code>4</code> 文件夹复制一份当备份",
-       "换档路线：用网盘里的 <code>2.save</code> 覆盖同目录同名文件；<code>1.save</code>（你的进度）不动",
-       "改字节路线：HxD 打开 <code>2.save</code>，把这 13 处 <code>00</code> 改成 <code>01</code> —— 0x5F2 美第奇宫 · 0x604 圣玛利亚·德·弗拉里 · 0x616 威尼斯军械库 · 0x63A 奖励染色 · 0x694 飞刀容量 · 0x6A6 阿泰尔服装 · 0x6B8 家族墓穴 · 0x78B–0x790 六把血统武器（0x628、0x682 保持 00，别改）",
+       "换档路线：把网盘里那个小文件覆盖到同目录（体积最小的那个）；进度档不动",
+       "改字节路线：HxD 打开体积最小的那个文件，把这 13 处 <code>00</code> 改成 <code>01</code> —— 0x5F2 美第奇宫 · 0x604 圣玛利亚·德·弗拉里 · 0x616 威尼斯军械库 · 0x63A 奖励染色 · 0x694 飞刀容量 · 0x6A6 阿泰尔服装 · 0x6B8 家族墓穴 · 0x78B–0x790 六把血统武器（0x628、0x682 保持 00，别改）",
        "保存后文件大小必须与原来<b>完全一致</b>：改的是已有字节的值，不能插删任何字节（资源管理器里显示 3 KB 属于正常取整，别看那个数）",
        "进游戏 → 设置 / 额外内容里确认已出现对应条目"
      ],
@@ -323,10 +323,10 @@ const MAIN = [
    note:"Ubisoft · 赠送版 · <span class='gap'>缺《达芬奇失踪案》</span>：PC 已停售，但 DLC 资源在本体内，可用社区 OPTIONS 存档替换恢复",
    unlock:{
      title:"替换 OPTIONS 解锁 · 达芬奇失踪案 / 阿泰尔服装 / 圣殿骑士基地",
-     path:"savegames\\<账号ID>\\1\\ → OPTIONS（2 KB，设置与 ULC 授权标志）、ACBROTHERHOODSAVEGAME0.SAV（23 KB，进度）",
+     path:"savegames\\<账号ID>\\1\\ → OPTIONS（存设置与授权标志的那个小文件）、ACBROTHERHOODSAVEGAME0.SAV（进度档，体积最大的那个）",
      steps:[
        "退出游戏，备份整个 <code>1</code> 文件夹",
-       "只替换 <code>OPTIONS</code>；进度档 <code>ACBROTHERHOODSAVEGAME0.SAV</code> 绝对不要动，否则进度会被覆盖",
+       "只替换 <code>OPTIONS</code>；进度档（<code>ACBROTHERHOODSAVEGAME0.SAV</code>，体积最大的那个）绝对不要动，否则进度会被覆盖",
        "把网盘里同名 <code>OPTIONS</code> 覆盖进去，重启游戏",
        "解锁内容：达芬奇失踪案（含圣殿骑士基地）、阿泰尔服装等服饰、多人地图",
        "若进游戏仍提示未授权：说明卡在授权校验，改用网盘里同批的授权补丁（dll）；两种方式别叠加用"
@@ -338,15 +338,15 @@ const MAIN = [
    note:"Steam（Ubisoft 端同步）· 有 The Lost Archive + Ancestors 角色包 · 缺多人地图包（服务器已关，无意义）",
    unlock:{
      title:"替换存档解锁 · 失落的档案 / Desmond 之旅 / 额外服装装备",
-     path:"savegames\\<账号ID>\\40\\ → 1.save、2.save（这一作用 40 号文件夹；Steam 版目录可能不同）",
+     path:"savegames\\<账号ID>\\40\\ → 存档文件（这一作用 40 号文件夹；Steam 版目录可能不同，文件名以你目录里实际的为准）",
      steps:[
        "退出游戏，先在 Ubisoft Connect 关掉启示录的云同步 —— 社区做法里这步是关键，否则会被云端旧档盖回去",
        "备份整个 <code>40</code> 文件夹",
-       "把网盘里的 <code>1.save</code> 覆盖进去（作者口径：不影响已有进度，新档旧档都能用）",
+       "把网盘里那份存档覆盖进去（社区教程里叫 1.save，以你目录里实际的对应为准；作者口径：不影响已有进度，新档旧档都能用）",
        "《失落的档案》提示 invalid DLC key 时：先确认 DLC 文件在位；仍不行就按 Steam 社区做法降级 depot（Steam 控制台执行 <code>download_depot 201870 201882 6947412385247558407</code>）",
        "解锁内容：失落的档案、Desmond's Journey 后续章节、罗得岛地图、Uplay 奖励（骑士角色 + 3 把兄弟会剑）、额外服装 / 装备 / 背包升级"
      ],
-     note:"只替换 1.save。2.save 是加密的，要用 ACSaveTool 转换后才能生效，别直接手改。"
+     note:"只替换那个未加密的存档文件；目录里另有一个加密档，要用 ACSaveTool 转换后才能生效，别直接手改。"
    }},
   {cn:"刺客信条 III", en:"Assassin's Creed III", date:"2012.10", meta:"美国独立战争 · 康纳 · 新引擎",
    plats:["steam","ubi","ps","xbox","ns"],
