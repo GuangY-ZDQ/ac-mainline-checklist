@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刺客信条 · 正传收藏清单</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#0d0e10;
+    --line:rgba(198,163,94,.18);
+    --gold:#c6a35e;
+    --gold-soft:#e2c98f;
+    --text:#e8e4da;
+    --muted:#8b8579;
+    --ok:#5f9e6f;
+    --warn:#c98a4b;
+    --steam:#5aa9d6;
+    --ubi:#c6a35e;
+    --ps:#7c8fe8;
+    --xbox:#66a86f;
+    --ns:#d95c53;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%,rgba(198,163,94,.10),transparent 60%),
+      radial-gradient(900px 500px at 90% 110%,rgba(168,50,58,.08),transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:48px 20px 80px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+
+  .eyebrow{font-size:12px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+  h1{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-weight:900;font-size:clamp(28px,5.2vw,46px);
+    line-height:1.15;margin:0 0 12px;letter-spacing:.02em;
+  }
+  h1 .thin{color:var(--muted);font-weight:400;font-size:.5em;letter-spacing:.18em;display:block;margin-top:10px}
+  .lead{font-size:14px;line-height:1.85;color:var(--muted);margin:0;max-width:720px}
+  .lead b{color:var(--gold-soft);font-weight:500}
+
+  .stats{
+    margin:32px 0 8px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(198,163,94,.07),rgba(198,163,94,.02));
+    border-radius:14px;
+    padding:22px 24px 20px;
+  }
+  .stats-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;justify-content:space-between}
+  .count{font-family:"Noto Serif SC",serif;font-size:34px;font-weight:700;color:var(--gold-soft);line-height:1}
+  .count span{font-size:16px;color:var(--muted);font-weight:400;margin-left:6px;letter-spacing:.04em}
+  .missing-txt{font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:16px;overflow:hidden}
+  .bar i{
+    display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#8d6f34,var(--gold),var(--gold-soft));
+    transition:width .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .plat-tally{
+    display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;
+    font-size:12px;letter-spacing:.04em;color:var(--muted);
+  }
+  .plat-tally .t{display:inline-flex;align-items:center;gap:6px}
+  .plat-tally .t i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+  .plat-tally .t b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+  .plat-tally .c-steam{color:var(--steam)}
+  .plat-tally .c-ubi{color:var(--ubi)}
+  .plat-tally .c-ps{color:var(--ps)}
+  .plat-tally .c-xbox{color:var(--xbox)}
+  .plat-tally .c-ns{color:var(--ns)}
+
+  .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{
+    font-family:inherit;font-size:12.5px;letter-spacing:.06em;
+    background:transparent;color:var(--muted);
+    border:1px solid rgba(255,255,255,.12);border-radius:8px;
+    padding:8px 14px;cursor:pointer;transition:.2s;
+  }
+  button:hover{color:var(--text);border-color:rgba(198,163,94,.5)}
+
+  .section-label{
+    display:flex;align-items:center;gap:14px;
+    margin:46px 0 6px;font-size:12px;letter-spacing:.28em;color:var(--gold);
+  }
+  .section-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .section-note{font-size:12.5px;color:var(--muted);margin:10px 0 4px;line-height:1.7}
+
+  ol.list{list-style:none;margin:16px 0 0;padding:0}
+  .row{
+    display:grid;
+    grid-template-columns:46px minmax(0,1fr) auto;
+    gap:14px 18px;align-items:center;
+    padding:16px 14px 16px 10px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    position:relative;
+    transition:background .2s;
+  }
+  .row:first-child{border-top:1px solid rgba(255,255,255,.06)}
+  .row:hover{background:rgba(198,163,94,.04)}
+  .row .no{
+    font-family:"Noto Serif SC",serif;
+    font-size:15px;color:rgba(198,163,94,.55);text-align:center;
+    font-variant-numeric:tabular-nums;transition:.2s;
+  }
+  .title-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+  .t-cn{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:600;letter-spacing:.01em}
+  .t-en{font-size:11px;letter-spacing:.12em;color:rgba(139,133,121,.75);text-transform:uppercase}
+  .meta{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+  .row.owned .no{color:var(--ok)}
+  .row.owned::before{
+    content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;
+    background:linear-gradient(180deg,transparent,var(--ok),transparent);border-radius:2px;
+  }
+  /* 台账 */
+  .ledger{
+    margin-top:9px;padding:8px 10px 8px 11px;
+    border-left:2px solid rgba(198,163,94,.35);
+    background:rgba(255,255,255,.02);
+    border-radius:0 6px 6px 0;
+    font-size:11.5px;line-height:1.75;color:rgba(200,193,178,.82);
+    letter-spacing:.02em;
+  }
+  .ledger .k{color:var(--gold);letter-spacing:.14em;font-size:10.5px;margin-right:6px}
+  .ledger .gap{color:var(--warn)}
+  .ledger .ok{color:var(--ok)}
+
+  .plats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .chip{
+    font-family:inherit;font-size:11.5px;letter-spacing:.02em;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:6px 10px;border-radius:99px;
+    border:1px solid rgba(255,255,255,.13);
+    background:rgba(255,255,255,.02);
+    color:rgba(139,133,121,.9);
+    cursor:pointer;transition:.18s;white-space:nowrap;line-height:1;
+  }
+  .chip .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+  .chip:hover{border-color:rgba(255,255,255,.28);color:var(--text)}
+  .chip.on{color:#0d0e10;font-weight:600}
+  .chip.on .dot{opacity:1}
+  .chip.on[data-p="steam"]{background:var(--steam);border-color:var(--steam);color:#08131a}
+  .chip.on[data-p="ubi"]{background:var(--ubi);border-color:var(--ubi);color:#161005}
+  .chip.on[data-p="ps"]{background:var(--ps);border-color:var(--ps);color:#0a0d1c}
+  .chip.on[data-p="xbox"]{background:var(--xbox);border-color:var(--xbox);color:#06120a}
+  .chip.on[data-p="ns"]{background:var(--ns);border-color:var(--ns);color:#1c0807}
+
+  .upcoming{opacity:.5}
+  .upcoming:hover{background:transparent}
+  .tag{
+    display:inline-block;font-size:10.5px;letter-spacing:.14em;
+    border:1px solid rgba(198,163,94,.35);color:rgba(198,163,94,.8);
+    border-radius:99px;padding:2px 9px;
+  }
+  .no-plat{font-size:11px;color:rgba(139,133,121,.7);letter-spacing:.08em}
+
+  .miss-box{
+    margin-top:14px;border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;font-size:13px;line-height:1.9;color:var(--muted);
+    background:rgba(255,255,255,.015);
+  }
+  .miss-box b{color:var(--gold-soft);font-weight:500}
+  .miss-box .none{color:var(--ok)}
+
+  footer{
+    margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);
+    font-size:11.5px;color:rgba(139,133,121,.7);line-height:1.9;
+  }
+  footer .quote{font-family:"Noto Serif SC",serif;letter-spacing:.24em;color:rgba(198,163,94,.6);margin-bottom:10px}
+
+  @media (max-width:700px){
+    body{padding:32px 14px 60px}
+    .row{grid-template-columns:32px minmax(0,1fr);gap:8px 12px;padding:15px 6px}
+    .plats{grid-column:2 / 3;justify-content:flex-start;margin-top:2px}
+    .t-cn{font-size:16.5px}
+    .t-en{display:none}
+    .count{font-size:28px}
+    .chip{font-size:11px;padding:5px 9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Assassin's Creed · Main Series</div>
+  <h1>
+    刺客信条 · 正传收藏清单
+    <span class="thin">按发售顺序 / 平台勾选 / 附已购明细</span>
+  </h1>
+  <p class="lead">
+    只收录<b>正传</b>，不含《编年史》《阿泰尔编年史》《探索》、手游与 VR 等外传；黑旗重制版按你的口径计入正传，排在《影》之后。点平台标签标记拥有情况，同一部可多平台同时点亮。每部下面的灰框是<b>已核对过的实际持有明细</b>（平台 · 版本 · DLC 状态），不用再靠回忆。
+  </p>
+
+  <div class="stats">
+    <div class="stats-top">
+      <div class="count"><span id="ownCount">0</span><span id="totalCount">/ 15 部已拥有</span></div>
+      <div class="missing-txt" id="pctTxt">还差 15 部</div>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="plat-tally" id="tally"></div>
+    <div class="actions">
+      <button id="btnSteam">全部标 Steam</button>
+      <button id="btnClear">清空勾选</button>
+    </div>
+  </div>
+
+  <div class="section-label">正传 · 2007 — 2026</div>
+  <ol class="list" id="mainList"></ol>
+
+  <div class="miss-box" id="missBox"></div>
+
+  <div class="section-label">未发售</div>
+  <p class="section-note">还没上市，先占个位。</p>
+  <ol class="list" id="upcomingList"></ol>
+
+  <footer>
+    <div class="quote">NOTHING IS TRUE, EVERYTHING IS PERMITTED</div>
+    平台按各作实际发售版本标注：《大革命》《枭雄》《起源》《奥德赛》《英灵殿》《幻景》《黑旗 记忆重置》无 NS 版；《刺客信条 1》无现世代主机与 NS 原生版。<br>
+    勾选状态保存在当前浏览器；明细来自逐部核对（以商店页“已拥有”为准，标价不代表没有，可能被季票覆盖）。<br>
+    凡标注“存档标志位 / OPTIONS 替换”的，均非官方渠道：内容可用，但不写入账号授权，重装或换机会失效。
+  </footer>
+</div>
+
+<script>
+/* ===== 平台 ===== */
+const PLATS = {
+  steam:{name:"Steam"},
+  ubi:{name:"Ubisoft"},
+  ps:{name:"PS"},
+  xbox:{name:"Xbox"},
+  ns:{name:"NS"}
+};
+
+/* ===== 数据（note = 已核对台账） ===== */
+const MAIN = [
+  {cn:"刺客信条", en:"Assassin's Creed", date:"2007.11", meta:"十字军东征 · 阿泰尔 · 系列开山作",
+   plats:["steam","ubi","ps","xbox"],
+   note:"Ubisoft · 导演剪辑版（PC 完整版，额外任务已含）· 无 DLC 缺口"},
+  {cn:"刺客信条 II", en:"Assassin's Creed II", date:"2009.11", meta:"文艺复兴意大利 · 艾吉奥登场",
+   plats:["steam","ubi","ps","xbox","ns"],
+   note:"Ubisoft · 赠送版 · PC 自带《弗利之战》《虚荣之火》两章 · <span class='ok'>已补齐</span>：阿泰尔服装、家族墓穴、3 个圣殿巢穴、6 把血统武器（存档标志位）"},
+  {cn:"刺客信条：兄弟会", en:"Brotherhood", date:"2010.11", meta:"罗马 · 兄弟会系统成型",
+   plats:["steam","ubi","ps","xbox","ns"],
+   note:"Ubisoft · 赠送版 · <span class='gap'>缺《达芬奇失踪案》</span>：PC 已停售，但 DLC 资源在本体内，可用社区 OPTIONS 存档替换恢复"},
+  {cn:"刺客信条：启示录", en:"Revelations", date:"2011.11", meta:"君士坦丁堡 · 艾吉奥三部曲终章",
+   plats:["steam","ubi","ps","xbox","ns"],
+   note:"Steam（Ubisoft 端同步）· 有 The Lost Archive + Ancestors 角色包 · 缺多人地图包（服务器已关，无意义）"},
+  {cn:"刺客信条 III", en:"Assassin's Creed III", date:"2012.10", meta:"美国独立战争 · 康纳 · 新引擎",
+   plats:["steam","ubi","ps","xbox","ns"],
+   note:"Steam · 高清重制版（来源：奥德赛季票赠品）· 含《暴君华盛顿》等全部原版 DLC，并附带《解放 重制版》"},
+  {cn:"刺客信条 IV：黑旗", en:"Black Flag", date:"2013.10", meta:"海盗黄金时代 · 爱德华 · 海战巅峰",
+   plats:["steam","ubi","ps","xbox","ns"],
+   note:"Ubisoft 免费版（仅本体）+ NS《叛逆者合集》（含全部单人 DLC）· <span class='gap'>PC 缺自由呐喊、艾芙琳等全套</span>"},
+  {cn:"刺客信条：叛变", en:"Rogue", date:"2014.11", meta:"七年战争 · 谢伊 · 圣殿骑士视角",
+   plats:["steam","ubi","ps","xbox","ns"],
+   note:"Ubisoft 豪华版（Templar Legacy：2 任务 + 装备）+ NS 合集 · 仅缺 4 个 Time Saver 加速包，无价值"},
+  {cn:"刺客信条：大革命", en:"Unity", date:"2014.11", meta:"法国大革命 · 亚诺 · 首部次世代作",
+   plats:["steam","ubi","ps","xbox"],
+   note:"Ubisoft · 2019 年巴黎圣母院免费领取 · <span class='ok'>DLC 5/5 全齐</span>（死王、秘密任务、军备包、地下军械库、百合花剑）；后两项 Steam 无条目，仅账号侧持有"},
+  {cn:"刺客信条：枭雄", en:"Syndicate", date:"2015.10", meta:"维多利亚伦敦 · 弗莱姐弟",
+   plats:["steam","ubi","ps","xbox"],
+   note:"Ubisoft · 本体 + 季票 · <span class='ok'>全齐</span>（开膛手杰克、最后的大君、蒸汽朋克、维多利亚传奇、漫长之夜、恐怖罪案、伦敦街头）"},
+  {cn:"刺客信条：起源", en:"Origins", date:"2017.10", meta:"托勒密埃及 · 巴耶克 · 开放世界重启",
+   plats:["steam","ubi","ps","xbox"],
+   note:"Ubisoft · Prime Gaming 2022.8 免费码（标准版）+ 季票 5 项 · <span class='gap'>缺豪华包</span>（海上伏击、沙漠眼镜蛇、3 技能点），不影响剧情"},
+  {cn:"刺客信条：奥德赛", en:"Odyssey", date:"2018.10", meta:"伯罗奔尼撒战争 · 卡珊德拉 / 阿利克西欧斯",
+   plats:["steam","ubi","ps","xbox"],
+   note:"Steam · <span class='ok'>季票全齐</span>：第一把袖剑 3 章 + 亚特兰蒂斯 3 章 + 希腊之秘，并附赠《AC3 重制》《解放 重制》"},
+  {cn:"刺客信条：英灵殿", en:"Valhalla", date:"2020.11", meta:"维京时代 · 艾沃尔 · 跨世代首发",
+   plats:["steam","ubi","ps","xbox"],
+   note:"Steam · 完全版 · <span class='ok'>全齐</span>（季票含德鲁伊之怒/围攻巴黎/贝奥武夫，末日曙光，终极包，多一个暮光包）"},
+  {cn:"刺客信条：幻景", en:"Mirage", date:"2023.10", meta:"阿拔斯王朝巴格达 · 巴西姆 · 回归潜行",
+   plats:["steam","ubi","ps","xbox"],
+   note:"未购买 · 无付费剧情 DLC，后续《记忆之谷》为免费更新"},
+  {cn:"刺客信条：影", en:"Shadows", date:"2025.03", meta:"战国日本 · 奈绪江 & 弥助 · 双主角",
+   plats:["steam","ubi","ps","xbox","ns"],
+   note:"未购买 · 付费扩展《淡路之爪》（2025.09）单卖，Premium 版含"},
+  {cn:"刺客信条：黑旗 记忆重置", en:"Black Flag Resynced", date:"2026.07", meta:"《黑旗》完全重制 · 系列首个重制项目",
+   plats:["steam","ubi","ps","xbox"],
+   note:"未购买 · 重制版是否包含《自由呐喊》官方未明确，买前先查"}
+];
+
+const UPCOMING = [
+  {cn:"刺客信条：代号女巫", en:"Codename Hexe", date:"未定 · 传闻 2028", meta:"神圣罗马帝国猎巫时代 · 官方称 2027 年公布新情报", plats:[]},
+  {cn:"刺客信条：代号 Invictus", en:"Codename Invictus", date:"未定", meta:"系列多人独立作品", plats:[]}
+];
+
+const KEY = "ac_mainline_plats_v2";
+const OLD_KEY = "ac_mainline_owned_v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ state = {}; }
+
+if(Object.keys(state).length === 0){
+  try {
+    const old = JSON.parse(localStorage.getItem(OLD_KEY) || "{}") || {};
+    Object.keys(old).forEach(k=>{ if(old[k]) state[k] = ["steam"]; });
+    if(Object.keys(state).length) localStorage.setItem(KEY, JSON.stringify(state));
+  } catch(e){}
+}
+
+const $ = s => document.querySelector(s);
+
+function chipsHTML(item, id){
+  if(!item.plats.length) return '<div class="no-plat">—</div>';
+  return '<div class="plats">' + item.plats.map(p=>{
+    const on = (state[id] || []).includes(p);
+    return `<button class="chip${on?" on":""}" data-p="${p}" data-id="${id}"><span class="dot"></span>${PLATS[p].name}</button>`;
+  }).join("") + '</div>';
+}
+
+function rowHTML(item, idx, id, clickable){
+  const owned = (state[id] || []).length > 0;
+  return `<li class="row${clickable?"":" upcoming"}${owned?" owned":""}">
+    <div class="no">${String(idx+1).padStart(2,"0")}</div>
+    <div>
+      <div class="title-line">
+        <span class="t-cn">${item.cn}</span>
+        <span class="t-en">${item.en}</span>
+        ${clickable ? "" : '<span class="tag">未发售</span>'}
+      </div>
+      <div class="meta">${item.date} · ${item.meta}</div>
+      ${item.note ? `<div class="ledger"><span class="k">台账</span>${item.note}</div>` : ""}
+    </div>
+    ${clickable ? chipsHTML(item, id) : '<div class="plats"><span class="no-plat">未发售</span></div>'}
+  </li>`;
+}
+
+function render(){
+  $("#mainList").innerHTML = MAIN.map((g,i)=>rowHTML(g,i,"m"+i,true)).join("");
+  $("#upcomingList").innerHTML = UPCOMING.map((g,i)=>rowHTML(g,i,"u"+i,false)).join("");
+  updateStats();
+}
+
+function updateStats(){
+  const total = MAIN.length;
+  const got = MAIN.filter((g,i)=>(state["m"+i]||[]).length>0).length;
+  const miss = MAIN.filter((g,i)=>(state["m"+i]||[]).length===0).map(g=>g.cn);
+
+  $("#ownCount").textContent = got;
+  $("#totalCount").textContent = "/ " + total + " 部已拥有";
+  $("#pctTxt").textContent = miss.length ? "还差 " + miss.length + " 部" : "正传全收集";
+  $("#barFill").style.width = (got/total*100).toFixed(1) + "%";
+
+  $("#tally").innerHTML = Object.keys(PLATS).map(p=>{
+    const n = MAIN.filter((g,i)=>(state["m"+i]||[]).includes(p)).length;
+    return `<span class="t c-${p}"><i></i>${PLATS[p].name} <b>${n}</b></span>`;
+  }).join("");
+
+  const box = $("#missBox");
+  if(!miss.length){
+    box.innerHTML = '<span class="none">✦ 正传 ' + total + ' 部已全部拥有 —— 收齐了。</span>';
+  } else {
+    box.innerHTML = "还缺这 <b>" + miss.length + "</b> 部：<br>" + miss.map(n=>"· "+n).join("<br>");
+  }
+}
+
+function toggle(id, p){
+  const arr = state[id] || [];
+  const i = arr.indexOf(p);
+  if(i >= 0) arr.splice(i,1); else arr.push(p);
+  if(arr.length) state[id] = arr; else delete state[id];
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  render();
+}
+
+document.addEventListener("click", e=>{
+  const chip = e.target.closest(".chip");
+  if(!chip) return;
+  toggle(chip.dataset.id, chip.dataset.p);
+});
+
+$("#btnClear").addEventListener("click", ()=>{
+  if(Object.keys(state).length === 0) return;
+  if(confirm("清空所有勾选？")){
+    state = {};
+    try { localStorage.removeItem(KEY); } catch(e){}
+    render();
+  }
+});
+
+$("#btnSteam").addEventListener("click", ()=>{
+  MAIN.forEach((g,i)=>{
+    if(g.plats.includes("steam")){
+      const arr = state["m"+i] || [];
+      if(!arr.includes("steam")) arr.push("steam");
+      state["m"+i] = arr;
+    }
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
