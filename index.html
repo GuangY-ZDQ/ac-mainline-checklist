@@ -91,6 +91,7 @@
   }
   .section-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
   .section-note{font-size:12.5px;color:var(--muted);margin:10px 0 4px;line-height:1.7}
+  .section-note b{color:var(--gold-soft);font-weight:500}
 
   ol.list{list-style:none;margin:16px 0 0;padding:0}
   .row{
@@ -185,6 +186,33 @@
   .sync-msg{font-size:11.5px;color:var(--ok);margin-top:8px;min-height:16px}
   .sync-msg.err{color:var(--warn)}
 
+  /* 解锁方法 */
+  .unlock-btn{
+    display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+    font-size:11.5px;letter-spacing:.04em;color:var(--gold);
+    border:1px solid rgba(198,163,94,.42);background:rgba(198,163,94,.07);
+    border-radius:99px;padding:5px 12px;cursor:pointer;font-family:inherit;
+    transition:.18s;
+  }
+  .unlock-btn:hover{background:rgba(198,163,94,.16);color:var(--gold-soft)}
+  .unlock-btn[aria-expanded="true"]{background:rgba(198,163,94,.2);color:#161005;border-color:var(--gold)}
+  .unlock-panel{
+    margin-top:10px;padding:13px 15px;border:1px dashed rgba(198,163,94,.4);
+    border-radius:10px;background:rgba(198,163,94,.045);
+    font-size:11.5px;line-height:1.85;color:rgba(210,203,188,.9);
+  }
+  .u-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .u-k{
+    flex:none;font-size:10.5px;letter-spacing:.12em;color:var(--gold);
+    border:1px solid rgba(198,163,94,.3);border-radius:4px;padding:1px 6px;height:19px;line-height:17px;
+  }
+  .u-v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:rgba(232,228,218,.85);word-break:break-all}
+  .u-steps{margin:6px 0 0;padding-left:18px}
+  .u-steps li{margin:5px 0}
+  .u-steps li::marker{color:rgba(198,163,94,.7)}
+  .u-note{margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.07);color:rgba(139,133,121,.9);font-size:11px}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:rgba(255,255,255,.06);border-radius:3px;padding:1px 4px}
+
   footer{
     margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);
     font-size:11.5px;color:rgba(139,133,121,.7);line-height:1.9;
@@ -199,6 +227,7 @@
     .t-en{display:none}
     .count{font-size:28px}
     .chip{font-size:11px;padding:5px 9px}
+    .unlock-panel{padding:11px 12px}
   }
 </style>
 </head>
@@ -241,6 +270,7 @@
   </div>
 
   <div class="section-label">正传 · 2007 — 2026</div>
+  <p class="section-note">带 🔓 的三部（<b>AC2 / 兄弟会 / 启示录</b>）可以用<b>替换存档 / 改本地文件</b>的方式，解锁官方已下架、正常渠道补不回的内容；点按钮看完整步骤。解锁用的存档与补丁我已经放在自己的<b>百度网盘（「刺客信条系列」文件夹）</b>里。</p>
   <ol class="list" id="mainList"></ol>
 
   <div class="miss-box" id="missBox"></div>
@@ -268,20 +298,56 @@ const PLATS = {
   ns:{name:"NS"}
 };
 
-/* ===== 数据（note = 已核对台账） ===== */
+/* ===== 数据（note = 已核对台账；unlock = 存档替换解锁方法） ===== */
 const MAIN = [
   {cn:"刺客信条", en:"Assassin's Creed", date:"2007.11", meta:"十字军东征 · 阿泰尔 · 系列开山作",
    plats:["steam","ubi","ps","xbox"],
    note:"Ubisoft · 导演剪辑版（PC 完整版，额外任务已含）· 无 DLC 缺口"},
   {cn:"刺客信条 II", en:"Assassin's Creed II", date:"2009.11", meta:"文艺复兴意大利 · 艾吉奥登场",
    plats:["steam","ubi","ps","xbox","ns"],
-   note:"Ubisoft · 赠送版 · PC 自带《弗利之战》《虚荣之火》两章 · <span class='ok'>已补齐</span>：阿泰尔服装、家族墓穴、3 个圣殿巢穴、6 把血统武器（存档标志位）"},
+   note:"Ubisoft · 赠送版 · PC 自带《弗利之战》《虚荣之火》两章 · <span class='ok'>已补齐</span>：阿泰尔服装、家族墓穴、3 个圣殿巢穴、6 把血统武器（存档标志位）",
+   unlock:{
+     title:"存档替换解锁 · 阿泰尔服装 / 家族墓穴 / 6 把血统武器",
+     path:"savegames\\<账号ID>\\4\\ → 1.save（进度 44 KB）、2.save（设置 + 解锁 2,158 B）",
+     steps:[
+       "完全退出游戏和 Ubisoft Connect，把整个 <code>4</code> 文件夹复制一份当备份",
+       "换档路线：用网盘里的 <code>2.save</code> 覆盖同目录同名文件；<code>1.save</code>（你的进度）不动",
+       "改字节路线：HxD 打开 <code>2.save</code>，把这 13 处 <code>00</code> 改成 <code>01</code> —— 0x5F2 美第奇宫 · 0x604 圣玛利亚·德·弗拉里 · 0x616 威尼斯军械库 · 0x63A 奖励染色 · 0x694 飞刀容量 · 0x6A6 阿泰尔服装 · 0x6B8 家族墓穴 · 0x78B–0x790 六把血统武器（0x628、0x682 保持 00，别改）",
+       "保存后文件必须仍是 <b>2,158 字节</b>：长度一变游戏就读不出来",
+       "进游戏 → 设置 / 额外内容里确认已出现对应条目"
+     ],
+     note:"云同步按修改时间和 .upload 标记判断哪份新，替换后的文件较新会被自动上传；不想让云端旧档盖回来，先在 Ubisoft Connect 里关掉该作的云存档。"
+   }},
   {cn:"刺客信条：兄弟会", en:"Brotherhood", date:"2010.11", meta:"罗马 · 兄弟会系统成型",
    plats:["steam","ubi","ps","xbox","ns"],
-   note:"Ubisoft · 赠送版 · <span class='gap'>缺《达芬奇失踪案》</span>：PC 已停售，但 DLC 资源在本体内，可用社区 OPTIONS 存档替换恢复"},
+   note:"Ubisoft · 赠送版 · <span class='gap'>缺《达芬奇失踪案》</span>：PC 已停售，但 DLC 资源在本体内，可用社区 OPTIONS 存档替换恢复",
+   unlock:{
+     title:"替换 OPTIONS 解锁 · 达芬奇失踪案 / 阿泰尔服装 / 圣殿骑士基地",
+     path:"savegames\\<账号ID>\\1\\ → OPTIONS（2 KB，设置与 ULC 授权标志）、ACBROTHERHOODSAVEGAME0.SAV（23 KB，进度）",
+     steps:[
+       "退出游戏，备份整个 <code>1</code> 文件夹",
+       "只替换 <code>OPTIONS</code>；进度档 <code>ACBROTHERHOODSAVEGAME0.SAV</code> 绝对不要动，否则进度会被覆盖",
+       "把网盘里同名 <code>OPTIONS</code> 覆盖进去，重启游戏",
+       "解锁内容：达芬奇失踪案（含圣殿骑士基地）、阿泰尔服装等服饰、多人地图",
+       "若进游戏仍提示未授权：说明卡在授权校验，改用网盘里同批的授权补丁（dll）；两种方式别叠加用"
+     ],
+     note:"DLC 资源本来就在本体里，替换的只是授权标志，所以不需要再下载资源包；同样只在本机生效，不写进账号。"
+   }},
   {cn:"刺客信条：启示录", en:"Revelations", date:"2011.11", meta:"君士坦丁堡 · 艾吉奥三部曲终章",
    plats:["steam","ubi","ps","xbox","ns"],
-   note:"Steam（Ubisoft 端同步）· 有 The Lost Archive + Ancestors 角色包 · 缺多人地图包（服务器已关，无意义）"},
+   note:"Steam（Ubisoft 端同步）· 有 The Lost Archive + Ancestors 角色包 · 缺多人地图包（服务器已关，无意义）",
+   unlock:{
+     title:"替换存档解锁 · 失落的档案 / Desmond 之旅 / 额外服装装备",
+     path:"savegames\\<账号ID>\\40\\ → 1.save、2.save（这一作用 40 号文件夹；Steam 版目录可能不同）",
+     steps:[
+       "退出游戏，先在 Ubisoft Connect 关掉启示录的云同步 —— 社区做法里这步是关键，否则会被云端旧档盖回去",
+       "备份整个 <code>40</code> 文件夹",
+       "把网盘里的 <code>1.save</code> 覆盖进去（作者口径：不影响已有进度，新档旧档都能用）",
+       "《失落的档案》提示 invalid DLC key 时：先确认 DLC 文件在位；仍不行就按 Steam 社区做法降级 depot（Steam 控制台执行 <code>download_depot 201870 201882 6947412385247558407</code>）",
+       "解锁内容：失落的档案、Desmond's Journey 后续章节、罗得岛地图、Uplay 奖励（骑士角色 + 3 把兄弟会剑）、额外服装 / 装备 / 背包升级"
+     ],
+     note:"只替换 1.save。2.save 是加密的，要用 ACSaveTool 转换后才能生效，别直接手改。"
+   }},
   {cn:"刺客信条 III", en:"Assassin's Creed III", date:"2012.10", meta:"美国独立战争 · 康纳 · 新引擎",
    plats:["steam","ubi","ps","xbox","ns"],
    note:"Steam · 高清重制版（来源：奥德赛季票赠品）· 含《暴君华盛顿》等全部原版 DLC，并附带《解放 重制版》"},
@@ -382,6 +448,12 @@ function rowHTML(item, idx, id, clickable){
       </div>
       <div class="meta">${item.date} · ${item.meta}</div>
       ${item.note ? `<div class="ledger"><span class="k">台账</span>${item.note}</div>` : ""}
+      ${item.unlock ? `<button class="unlock-btn" data-unlock="${id}" aria-expanded="false">🔓 ${item.unlock.title}</button>
+        <div class="unlock-panel" data-panel="${id}" hidden>
+          <div class="u-row"><span class="u-k">存放位置</span><span class="u-v">${item.unlock.path}</span></div>
+          <ol class="u-steps">${item.unlock.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+          <div class="u-note">${item.unlock.note || ""}</div>
+        </div>` : ""}
     </div>
     ${clickable ? chipsHTML(item, id) : '<div class="plats"><span class="no-plat">未发售</span></div>'}
   </li>`;
@@ -426,6 +498,16 @@ function toggle(id, p){
 }
 
 document.addEventListener("click", e=>{
+  const ub = e.target.closest(".unlock-btn");
+  if(ub){
+    const p = document.querySelector('[data-panel="' + ub.dataset.unlock + '"]');
+    if(p){
+      const open = p.hidden;
+      p.hidden = !open;
+      ub.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    return;
+  }
   const chip = e.target.closest(".chip");
   if(!chip) return;
   toggle(chip.dataset.id, chip.dataset.p);
